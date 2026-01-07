@@ -1,0 +1,37 @@
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.naive_bayes import MultinomialNB
+
+# 1. Dados de treino (exemplos)
+textos = [
+    "eu gostei muito disso",
+    "isso é incrível",
+    "muito bom e útil",
+    "odiei isso",
+    "péssimo e ruim",
+    "não gostei nada"
+]
+
+# 0 = negativo | 1 = positivo
+rotulos = [1, 1, 1, 0, 0, 0]
+
+# 2. Transformar texto em números
+vetorizador = CountVectorizer()
+X = vetorizador.fit_transform(textos)
+
+# 3. Criar e treinar o modelo
+modelo = MultinomialNB()
+modelo.fit(X, rotulos)
+
+# 4. Testar a IA
+def analisar_texto(texto):
+    texto_transformado = vetorizador.transform([texto])
+    resultado = modelo.predict(texto_transformado)
+
+    if resultado[0] == 1:
+        return "Texto POSITIVO 😀"
+    else:
+        return "Texto NEGATIVO 😠"
+
+# 5. Exemplo de uso
+frase = "eu achei isso muito bom"
+print(analisar_texto(frase))
